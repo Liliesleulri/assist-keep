@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "assist-keep"
+version = "1.0.0"
+description = "Keep the assist hero selection in Reverse: 1999 boss-rush mode after every battle"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "assist-keep contributors" }]
+keywords = ["reverse-1999", "frida", "qol", "mod"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+]
+dependencies = ["frida>=16.0.0"]
+
+[project.scripts]
+assist-keep = "assist_keep.cli:main"
+
+[tool.setuptools]
+packages = ["assist_keep"]
+
+[tool.setuptools.package-data]
+assist_keep = ["agent.js"]
